@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Records</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 160px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      text-align: center;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .action-btn {
+      margin: 0 5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .edit {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .delete {
+      background-color: #dc3545;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Class Records</h1>
+
+    <form id="recordForm">
+      <input type="text" id="name" placeholder="Student Name" required>
+      <input type="number" id="math" placeholder="Math Grade" required>
+      <input type="number" id="science" placeholder="Science Grade" required>
+      <input type="number" id="english" placeholder="English Grade" required>
+      <button type="submit">Add Record</button>
+    </form>
+
+    <table id="recordsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Math</th>
+          <th>Science</th>
+          <th>English</th>
+          <th>Average</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('recordForm');
+    const tableBody = document.querySelector('#recordsTable tbody');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const math = parseFloat(document.getElementById('math').value);
+      const science = parseFloat(document.getElementById('science').value);
+      const english = parseFloat(document.getElementById('english').value);
+      const average = ((math + science + english) / 3).toFixed(2);
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${math}</td>
+        <td>${science}</td>
+        <td>${english}</td>
+        <td>${average}</td>
+        <td>
+          <button class="action-btn edit">Edit</button>
+          <button class="action-btn delete">Delete</button>
+        </td>
+      `;
+
+      tableBody.appendChild(row);
+      form.reset();
+    });
+
+    tableBody.addEventListener('click', (e) => {
+      if (e.target.classList.contains('delete')) {
+        e.target.closest('tr').remove();
+      }
+
+      if (e.target.classList.contains('edit')) {
+        const row = e.target.closest('tr');
+        const cells = row.querySelectorAll('td');
+        document.getElementById('name').value = cells[0].textContent;
+        document.getElementById('math').value = cells[1].textContent;
+        document.getElementById('science').value = cells[2].textContent;
+        document.getElementById('english').value = cells[3].textContent;
+        row.remove();
+      }
+    });
+  </script>
+</body>
+</html>
